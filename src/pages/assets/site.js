@@ -1,0 +1,90 @@
+// Scroll and pointer motion. The page is complete without this file.
+window.mfMotion = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const card = '[style*="border-radius: 22px"]';
+  const later = el => el.getBoundingClientRect().top > innerHeight * 0.92;
+
+  // Items rise in, one after another, the first time they are reached
+  const seen = new IntersectionObserver(list => {
+    let i = 0;
+    for (const e of list) {
+      if (!e.isIntersecting) continue;
+      const el = e.target;
+      seen.unobserve(el);
+      el.style.setProperty('--i', Math.min(i++, 7));
+      el.classList.add('in');
+      el.addEventListener('animationend', ev => { if (ev.target === el) el.classList.remove('rv', 'in'); });
+      el.querySelectorAll('svg').forEach(s => {
+        s.querySelectorAll('path,circle,rect').forEach(p => p.setAttribute('pathLength', 1));
+        s.classList.add('dr');
+        setTimeout(() => s.classList.remove('dr'), 2200);
+      });
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('main>section:not(:first-child) :is(h2,p,li,form,.pt,.qa,' + card + ',[style*="border-top"])').forEach(el => {
+    if (el.parentElement.closest(card + ',form,.pt,.qa,[style*="border-top"],section:last-child:not(:has(ul))') || !later(el)) return;
+    el.classList.add('rv');
+    seen.observe(el);
+  });
+
+  // The step line and the closing panel light up once
+  const lit = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  const line = document.querySelector('#process [style*="grid"]');
+  if (line) { [...line.children].forEach((c, n) => c.style.setProperty('--n', n)); line.classList.add('line'); lit.observe(line); }
+  const partner = document.querySelector('.partner');
+  if (partner && later(partner)) { partner.querySelectorAll('svg path').forEach((p, n) => p.style.setProperty('--p', n)); partner.classList.add('wait'); new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { partner.classList.add('lit'); o.disconnect(); } }, { threshold: 0.2 }).observe(partner.querySelector('svg')); }
+  const last = document.querySelector('main>section:last-child');
+  if (last && (last.id === 'contact' || /#FFC21A/i.test(last.getAttribute('style')))) { last.firstElementChild.classList.add('panel'); lit.observe(last.firstElementChild); }
+};
+mfMotion();
+// A soft light follows the pointer across cards
+document.addEventListener('pointermove', e => {
+  const c = e.pointerType === 'mouse' && e.target.closest('main [style*="border-radius: 22px"],.pick');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', e.clientX - r.left + 'px');
+  c.style.setProperty('--my', e.clientY - r.top + 'px');
+}, { passive: true });
+// Enquiry card: slides in once, halfway down the page. Never blocks reading.
+window.mfEnquiry = () => {
+  document.querySelector('.enq')?.remove();
+  if (document.querySelector('main form')) return; // the contact page already has a form
+  const KEY = 'mf-enquiry', WEEK = 6048e5, test = window.MF_PREVIEW;
+  const rest = () => { try { localStorage.setItem(KEY, Date.now()); } catch (e) {} };
+  try { if (!test && Date.now() - (+localStorage.getItem(KEY) || 0) < WEEK) return; } catch (e) {}
+  const show = () => {
+    const h = document.documentElement;
+    if (scrollY / (h.scrollHeight - innerHeight) < 0.4) return;
+    removeEventListener('scroll', show);
+    const box = document.createElement('section');
+    box.className = 'enq';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-labelledby', 'enq-t');
+    box.innerHTML = `<button type="button" class="x" aria-label="Close this form"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+<h2 id="enq-t">Want more enquiries?</h2>
+<p>Tell us about your business. We reply on WhatsApp, {{days}}.</p>
+<button type="button" class="open">Tell us what you need</button>
+<form action="https://wa.me/{{whatsapp_digits}}" method="get" target="_blank">
+<label for="enq-n">Your name</label><input id="enq-n" autocomplete="name" required>
+<label for="enq-b">Business name</label><input id="enq-b" autocomplete="organization">
+<label for="enq-s">What do you need?</label><select id="enq-s"><option>Get found on Google (SEO)</option><option>Google and Meta ads</option><option>Social media</option><option>Video or ad film</option><option>Logo and branding</option><option>Not sure yet</option></select>
+<input type="hidden" name="text"><button type="submit">Continue on WhatsApp</button></form>`;
+    document.body.append(box);
+    document.body.classList.add('enq-on');
+    const close = () => { rest(); box.remove(); document.body.classList.remove('enq-on'); };
+    const form = box.querySelector('form'), v = id => box.querySelector(id).value.trim();
+    box.querySelector('.x').onclick = close;
+    box.querySelector('.open').onclick = () => { box.classList.add('full'); box.querySelector('#enq-n').focus(); };
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    form.addEventListener('submit', () => {
+      form.elements.text.value = `Hello Meridian Films, I am ${v('#enq-n')}${v('#enq-b') ? ' from ' + v('#enq-b') : ''}. I need help with: ${v('#enq-s')}.`;
+      setTimeout(close, 400);
+    });
+  };
+  if (window.mfShow) removeEventListener('scroll', window.mfShow);
+  window.mfShow = show;
+  addEventListener('scroll', show, { passive: true });
+};
+mfEnquiry();

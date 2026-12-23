@@ -1,0 +1,67 @@
+backend:
+  name: github
+  repo: contactmeridianfilms-hub/Meridian-Website
+  branch: main
+
+site_url: https://meridianfilms.co.in
+display_url: https://meridianfilms.co.in
+logo:
+  src: /favicon.png
+media_folder: src/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog articles
+    label_singular: Article
+    description: Write or edit articles. Saving publishes the change to the website within a few minutes.
+    folder: content/blog
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}/"
+    summary: "{{title}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string, hint: "Use the words customers search for, and include Palakkad where it fits." }
+      - { name: summary, label: Short summary, widget: text, hint: "One or two sentences. Shown on the blog page and under the title." }
+      - { name: category, label: Topic, widget: select, default: Planning, options: [Planning, Local SEO, Social media, Ads, Branding, Video, Healthcare, Retail, Travel, Food, Education, Real estate] }
+      - { name: date, label: Publish date, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}", hint: "Only a label. An article goes live when you save it with Draft switched off." }
+      - { name: draft, label: Draft (keep it off the website), widget: boolean, default: true, required: false }
+      - { name: body, label: Article, widget: markdown, hint: "Use Heading 2 for sections and Heading 3 for small headings." }
+      - { name: drawing, label: Cover drawing, widget: select, default: Checklist, options: [Clinic, Shop, Hills and stay, Map, Checklist, Business types] }
+      - { name: photo, label: Cover photo, widget: image, required: false, hint: "Optional. Used instead of the drawing. A wide photo works best, under 500 KB." }
+      - { name: updated, label: Last updated, widget: datetime, type: date, format: YYYY-MM-DD, required: false, default: "", hint: "Set this only after a real change to an old article." }
+      - { name: seo_title, label: Google title, widget: string, required: false, hint: "Optional. About 60 characters. If empty, the title is used." }
+      - { name: seo_description, label: Google description, widget: text, required: false, hint: "Optional. About 150 characters. If empty, the summary is used." }
+      - { name: short_name, label: Short name, widget: string, required: false, hint: "Optional. Two or three words, for Google's page path." }
+      - { name: cta_heading, label: Closing box heading, widget: string, required: false }
+      - { name: cta_text, label: Closing box text, widget: string, required: false }
+
+  - name: settings
+    label: Business details
+    description: Changes here update every page of the website.
+    files:
+      - name: contact
+        label: Contact details
+        file: content/settings/contact.json
+        fields:
+          - { name: phone, label: Phone, widget: string, hint: "Like +91 96332 24477" }
+          - { name: whatsapp, label: WhatsApp number, widget: string, hint: "Like +91 96332 24477" }
+          - { name: email, label: Email, widget: string }
+          - { name: address, label: Full address, widget: string, hint: "Without the town and PIN code" }
+          - { name: address_short, label: Short address, widget: string, hint: "Shown at the top of every page" }
+          - { name: pincode, label: PIN code, widget: string }
+          - { name: map_link, label: Google Maps link, widget: string }
+          - { name: first_day, label: First working day, widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+          - { name: last_day, label: Last working day, widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+          - { name: opens, label: Opening time, widget: string, hint: "24-hour time, like 10:00" }
+          - { name: closes, label: Closing time, widget: string, hint: "24-hour time, like 18:00" }
+          - { name: instagram, label: Instagram link, widget: string }
+          - { name: linkedin, label: LinkedIn link, widget: string }
