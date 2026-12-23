@@ -134,8 +134,26 @@ write('blog/index.html', page({
   main: cards(posts, 'h2'),
 }));
 urls.push(['/blog/', posts.map(p => p.updated).sort().at(-1)]);
+
+// Privacy policy: the words are in content/pages/privacy-policy.md
+const privacyDesc = 'How Meridian Films collects, uses and protects your information when you visit our website or contact us, and the choices you have.';
+write('privacy-policy/index.html', page({
+  title: 'Privacy Policy | Meridian Films', description: privacyDesc, og_type: 'website', url: SITE + '/privacy-policy/',
+  heading: 'Privacy policy', summary: 'What we collect, why we collect it, and the choices you have.',
+  cta_heading: 'Have a question about your information?', cta_text: 'Ask us on WhatsApp and we will explain it in simple words.',
+  schema: jsonLd([{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy Policy', description: privacyDesc, url: SITE + '/privacy-policy/', inLanguage: 'en-IN', publisher: PUB }, crumbs(['Home', '/'], ['Privacy policy', '/privacy-policy/'])]),
+  main: `<section class="read" style="background: #FFFFFF; color: #0E0E10"><div class="prose">${marked.parse(fill(read('content/pages/privacy-policy.md'), vars), { breaks: true }).trim()}</div></section>`,
+}).replace(/(<a href="\/blog\/" style="[^"]*color: )#FFC21A/, '$1#FFFFFF'));
+urls.push(['/privacy-policy/']);
 urls.sort((x, y) => x[0].localeCompare(y[0]));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n');
+
+// Every footer links to the privacy policy
+const COPY = '© 2026 Meridian Films, Palakkad, Kerala';
+for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+  const t = fs.readFileSync(f, 'utf8');
+  if (t.includes(COPY + '</div>')) fs.writeFileSync(f, t.replace(COPY + '</div>', '<span style="margin-right: 16px">' + COPY + '</span><a href="/privacy-policy/" style="display: inline-flex; align-items: center; min-height: 44px; color: #B9BBC4">Privacy policy</a></div>'));
+}
 
 // ---------- dashboard ----------
 fs.cpSync(path.join(ROOT, 'src/admin'), path.join(OUT, 'admin'), { recursive: true });
