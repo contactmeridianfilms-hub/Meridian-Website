@@ -65,3 +65,108 @@ collections:
           - { name: closes, label: Closing time, widget: string, hint: "24-hour time, like 18:00" }
           - { name: instagram, label: Instagram link, widget: string }
           - { name: linkedin, label: LinkedIn link, widget: string }
+
+  - name: proof
+    label: Logos, results and reviews
+    description: Shown on the homepage. Each section appears only when it has at least one entry.
+    files:
+      - name: clients
+        label: Client logos
+        file: content/home/clients.json
+        fields:
+          - name: items
+            label: Client logos
+            label_singular: Client logo
+            widget: list
+            required: false
+            summary: "{{name}}"
+            hint: "Drag to change the order."
+            fields:
+              - { name: name, label: Client name, widget: string }
+              - { name: logo, label: Logo picture, widget: image, hint: "PNG or WebP, about 400 pixels wide, under 100 KB. It is shown on a white tile, so use the version made for white paper." }
+      - name: results
+        label: Results
+        file: content/home/results.json
+        fields:
+          - name: items
+            label: Results
+            label_singular: Result
+            widget: list
+            required: false
+            summary: "{{number}} {{label}}, {{client}}"
+            hint: "Use real numbers only, and ask the client before you publish them."
+            fields:
+              - { name: number, label: Main number, widget: string, hint: "Short, like 120 or 3x or 45%" }
+              - { name: label, label: Line under the number, widget: string, hint: "Like: WhatsApp enquiries in one month" }
+              - { name: client, label: Client name, widget: string }
+              - { name: story, label: What we did, widget: text, required: false, hint: "Two or three simple sentences." }
+              - { name: service, label: Service, widget: string, required: false, hint: "Like: Meta ads and video" }
+              - { name: period, label: Period, widget: string, required: false, hint: "Like: October to December 2026" }
+      - name: reviews
+        label: Reviews
+        file: content/home/reviews.json
+        fields:
+          - name: items
+            label: Reviews
+            label_singular: Review
+            widget: list
+            required: false
+            summary: "{{name}}, {{business}}"
+            hint: "Use only real reviews, in the customer's own words."
+            fields:
+              - { name: text, label: Review, widget: text }
+              - { name: name, label: Customer name, widget: string }
+              - { name: business, label: Business name, widget: string, required: false }
+              - { name: stars, label: Stars, widget: select, required: false, options: ["5", "4", "3", "2", "1"], hint: "Leave empty if the customer did not give stars." }
+              - { name: link, label: Link to the review, widget: string, required: false, hint: "Optional. The Google review link, starting with https://" }
+
+  - name: faqs
+    label: FAQs
+    description: The questions on the homepage and on each service page.
+    files:
+      - name: home
+        label: Homepage
+        file: content/faqs/home.json
+        fields: &faq
+          - name: items
+            label: Questions
+            label_singular: Question
+            widget: list
+            min: 1
+            summary: "{{question}}"
+            hint: "Drag to change the order. The first one is open when the page loads."
+            fields:
+              - { name: question, label: Question, widget: string, hint: "Write it the way a customer would ask it." }
+              - { name: answer, label: Answer, widget: markdown, buttons: [bold, italic, link], editor_components: [], hint: "Two to four sentences. {{address}}, {{pincode}}, {{days}} and {{hours}} fill in from Contact details." }
+      - name: seo
+        label: SEO page
+        file: content/faqs/seo.json
+        fields: *faq
+      - name: social
+        label: Social media page
+        file: content/faqs/social.json
+        fields: *faq
+      - name: ads
+        label: Google and Meta ads page
+        file: content/faqs/ads.json
+        fields: *faq
+      - name: branding
+        label: Branding page
+        file: content/faqs/branding.json
+        fields: *faq
+      - name: content
+        label: Content creation page
+        file: content/faqs/content.json
+        fields: *faq
+      - name: video
+        label: Video production page
+        file: content/faqs/video.json
+        fields: *faq
+      - name: aeo
+        label: AEO page
+        file: content/faqs/aeo.json
+        fields: *faq
+      - name: geo
+        label: GEO page
+        file: content/faqs/geo.json
+        fields: *faq

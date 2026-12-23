@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { Marked } from 'marked';
 import YAML from 'yaml';
+import { sections } from './sections.mjs';
 
 const ROOT = import.meta.dirname, OUT = path.join(ROOT, 'dist');
 const SITE = 'https://meridianfilms.co.in';
@@ -93,6 +94,8 @@ const vars = {
   address: esc(c.address), address_short: esc(c.address_short), pincode: esc(c.pincode), map_link: esc(c.map_link), instagram: esc(c.instagram), linkedin: esc(c.linkedin),
   days: a === b ? c.first_day : `${c.first_day} to ${c.last_day}`, days_json: JSON.stringify(WEEK.slice(a, b + 1)), opens: c.opens, closes: c.closes, hours: `${clock(c.opens)} to ${clock(c.closes)}`, version,
 };
+Object.assign(vars, sections({ ROOT, read, esc, marked, vars, problems }));
+if (problems.length) { console.error('\nThe site was NOT updated. Please fix:\n - ' + problems.join('\n - ') + '\n'); process.exit(1); }
 const layout = read('src/blog-layout.html');
 const page = v => fill(layout, { ...vars, image: SITE + '/assets/share.png', byline: '', nav_current: '', ...v });
 

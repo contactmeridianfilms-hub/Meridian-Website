@@ -290,3 +290,20 @@ main [style*="22px"] p a,.faq p a{color:var(--sun)!important;font-weight:600}
 .bm{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--cyan)}.bm span{font-weight:400;color:var(--soft)}
 img.cv{aspect-ratio:32/15;object-fit:cover}
 .prose img{display:block;max-width:100%;height:auto;margin:0 auto 20px;border:1px solid var(--edge)}
+
+/* ===== Client logos, results, reviews ===== */
+.proof .in4{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,92px) clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:36px}
+.proof h2{margin:0;text-wrap:balance}
+.lgs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.lgs li{flex:0 1 174px;height:104px;box-sizing:border-box;padding:16px 18px;display:grid;place-items:center;background:#fff;border-radius:3px}
+.lgs img{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pf{display:flex;flex-direction:column;gap:14px;padding:28px 26px;max-width:560px;box-sizing:border-box}
+.pf p{margin:0;font-size:17px;line-height:1.65}
+.pf h3{margin:0}.pf h3 b{display:block;margin-bottom:8px;font-size:clamp(34px,4vw,46px);line-height:1.1;color:var(--sun)}
+.pf .st{display:flex;gap:4px}main>section#reviews.proof .st.st svg{color:var(--sun)!important}
+.pf .who{margin-top:auto;padding-top:16px;border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:3px;font-size:16px}
+.pf .who span{color:var(--soft)}
+.pf .who a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--sun);font-weight:600;text-underline-offset:4px}
+@media(max-width:700px){.lgs{gap:10px}.lgs li{flex:1 1 calc(50% - 5px);height:92px;padding:12px}.lgs img{max-height:64px}}
+.qa p+p{padding-top:0;margin-top:-8px}

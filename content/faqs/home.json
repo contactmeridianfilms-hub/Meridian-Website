@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "question": "Which is the right digital marketing service for my business?",
+      "answer": "If people search for what you sell, start with SEO and Google Business Profile. If you have an offer or a new opening, start with ads. If people need to see your product, start with social media. We will help you choose."
+    },
+    {
+      "question": "How much does digital marketing cost in Palakkad?",
+      "answer": "It depends on the services you choose and how much work is needed. Tell us your goal and budget on WhatsApp, and we will send a clear plan with the price before any work starts."
+    },
+    {
+      "question": "Do you work with small businesses?",
+      "answer": "Yes. You can start with one service and add more when you see results."
+    },
+    {
+      "question": "Where is your office?",
+      "answer": "At {{address}}, Palakkad {{pincode}}. We are open {{days}}, {{hours}}. [See contact details](/contact/)."
+    },
+    {
+      "question": "Do you work outside Palakkad town?",
+      "answer": "Yes. We work with businesses across Palakkad district and other parts of Kerala."
+    },
+    {
+      "question": "How will I know if it is working?",
+      "answer": "You get a simple report with calls, messages, visits and spending, and we explain it to you."
+    }
+  ]
+}
