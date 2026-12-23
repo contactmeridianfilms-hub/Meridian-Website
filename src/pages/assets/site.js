@@ -88,3 +88,30 @@ window.mfEnquiry = () => {
   addEventListener('scroll', show, { passive: true });
 };
 mfEnquiry();
+
+
+// Google Analytics. Runs only on the live website, after the page has loaded, so it does not slow it down.
+if (/^(www\.)?meridianfilms\.co\.in$/.test(location.hostname)) {
+  const GA = 'G-4MG1WKZ4Z5';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA);
+  const load = () => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.append(s);
+  };
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+
+  // Count enquiries: WhatsApp, phone and email clicks, and sent forms. Nothing the visitor types is sent.
+  const lead = method => gtag('event', 'generate_lead', { method });
+  document.addEventListener('click', e => {
+    const h = e.target.closest?.('a[href]')?.href || '';
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) lead('whatsapp');
+    else if (h.startsWith('tel:')) lead('phone');
+    else if (h.startsWith('mailto:')) lead('email');
+  });
+  document.addEventListener('submit', e => { if (/^https:\/\/wa\.me\//.test(e.target.getAttribute('action') || '')) lead('form'); });
+}
