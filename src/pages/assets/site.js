@@ -47,17 +47,47 @@ document.addEventListener('pointermove', e => {
   c.style.setProperty('--mx', e.clientX - r.left + 'px');
   c.style.setProperty('--my', e.clientY - r.top + 'px');
 }, { passive: true });
-// Enquiry card: slides in once, halfway down the page. Never blocks reading.
+// Every enquiry is saved in Zoho CRM as a lead, then WhatsApp opens as well.
+// The codes below only let the website add a lead. They come from Zoho CRM > Setup > Webforms > Website Enquiry.
+const saveLead = ({ name, phone, business, need }) => {
+  if (!/^(www\.)?meridianfilms\.co\.in$/.test(location.hostname)) return; // never from a test copy
+  fetch('https://crm.zoho.in/crm/WebToLeadForm', {
+    method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+    body: new URLSearchParams({
+      xnQsjsdp: '5b456f007975dac0ad393201e813916d42dcf56997d421202d72a50a355ebb4a', zc_gad: '',
+      xmIwtLD: 'f98ecce53889c9601b49e0adaa116fffe9bbfac746040ab5f95028950acfb97a4b06f5ad2dbe42a55b4602afb3202b30',
+      actionType: 'TGVhZHM=', returnURL: 'https://meridianfilms.co.in/', aG9uZXlwb3Q: '',
+      'Last Name': name.slice(0, 80), Company: (business || 'Not given').slice(0, 200), Mobile: phone.slice(0, 30),
+      Description: `${need}\n\nSent from: ${location.pathname}`,
+    }),
+  }).catch(() => {});
+};
+const hello = d => `Hello Meridian Films, I am ${d.name}${d.business ? ' from ' + d.business : ''}. I need help with: ${d.need.replace(/\.$/, '')}.`;
+
+// Enquiry form on the contact page
+document.querySelector('#write')?.addEventListener('submit', e => {
+  const f = e.target.elements, v = k => f[k].value.trim();
+  const d = { name: v('cf-n'), phone: v('cf-p'), business: v('cf-b'), need: v('msg') };
+  f.text.value = hello(d);
+  saveLead(d);
+});
+
+// Enquiry card: slides in halfway down the page, and opens from the yellow button. Never blocks reading.
 window.mfEnquiry = () => {
   document.querySelector('.enq')?.remove();
   if (document.querySelector('main form')) return; // the contact page already has a form
-  const KEY = 'mf-enquiry', WEEK = 6048e5, test = window.MF_PREVIEW;
-  const rest = () => { try { localStorage.setItem(KEY, Date.now()); } catch (e) {} };
-  try { if (!test && Date.now() - (+localStorage.getItem(KEY) || 0) < WEEK) return; } catch (e) {}
+  // Closed: stays away for this visit. Sent: stays away for a week.
+  const KEY = 'mf-enquiry-sent', SHUT = 'mf-enquiry-closed', WEEK = 6048e5, test = window.MF_PREVIEW;
+  const keep = (store, k) => { try { window[store].setItem(k, Date.now()); } catch (e) {} };
+  let quiet = false;
+  try { quiet = !test && (!!sessionStorage.getItem(SHUT) || Date.now() - (+localStorage.getItem(KEY) || 0) < WEEK); } catch (e) {}
   const show = () => {
     const h = document.documentElement;
-    if (scrollY / (h.scrollHeight - innerHeight) < 0.4) return;
+    if (scrollY / (h.scrollHeight - innerHeight) >= 0.4) open();
+  };
+  const open = () => {
     removeEventListener('scroll', show);
+    if (document.querySelector('.enq')) return;
     const box = document.createElement('section');
     box.className = 'enq';
     box.setAttribute('role', 'dialog');
@@ -68,24 +98,34 @@ window.mfEnquiry = () => {
 <button type="button" class="open">Tell us what you need</button>
 <form action="https://wa.me/{{whatsapp_digits}}" method="get" target="_blank">
 <label for="enq-n">Your name</label><input id="enq-n" autocomplete="name" required>
-<label for="enq-b">Business name</label><input id="enq-b" autocomplete="organization">
+<label for="enq-p">WhatsApp or phone number</label><input id="enq-p" type="tel" autocomplete="tel" pattern="[+0-9][0-9 \\-]{9,16}" title="Please enter your full number, at least 10 digits" required>
+<label for="enq-b">Business name (optional)</label><input id="enq-b" autocomplete="organization">
 <label for="enq-s">What do you need?</label><select id="enq-s"><option>Get found on Google (SEO)</option><option>Google and Meta ads</option><option>Social media</option><option>Video or ad film</option><option>Logo and branding</option><option>Not sure yet</option></select>
-<input type="hidden" name="text"><button type="submit">Continue on WhatsApp</button></form>`;
+<input type="hidden" name="text"><button type="submit">Continue on WhatsApp</button>
+<p class="pv">We save these details so we can reply. <a href="/privacy-policy/">Privacy policy</a></p></form>`;
     document.body.append(box);
     document.body.classList.add('enq-on');
-    const close = () => { rest(); box.remove(); document.body.classList.remove('enq-on'); };
+    const close = () => { keep('sessionStorage', SHUT); box.remove(); document.body.classList.remove('enq-on'); };
     const form = box.querySelector('form'), v = id => box.querySelector(id).value.trim();
     box.querySelector('.x').onclick = close;
     box.querySelector('.open').onclick = () => { box.classList.add('full'); box.querySelector('#enq-n').focus(); };
     box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     form.addEventListener('submit', () => {
-      form.elements.text.value = `Hello Meridian Films, I am ${v('#enq-n')}${v('#enq-b') ? ' from ' + v('#enq-b') : ''}. I need help with: ${v('#enq-s')}.`;
+      const d = { name: v('#enq-n'), phone: v('#enq-p'), business: v('#enq-b'), need: v('#enq-s') };
+      form.elements.text.value = hello(d);
+      saveLead(d);
+      keep('localStorage', KEY);
       setTimeout(close, 400);
     });
   };
   if (window.mfShow) removeEventListener('scroll', window.mfShow);
   window.mfShow = show;
-  addEventListener('scroll', show, { passive: true });
+  if (!quiet) addEventListener('scroll', show, { passive: true });
+  const chat = document.querySelector('a.chat');
+  if (chat) {
+    chat.setAttribute('aria-label', 'Open the enquiry form');
+    chat.onclick = e => { e.preventDefault(); open(); document.querySelector('.enq .open').click(); };
+  }
 };
 mfEnquiry();
 
@@ -108,6 +148,7 @@ if (/^(www\.)?meridianfilms\.co\.in$/.test(location.hostname)) {
   // Count enquiries: WhatsApp, phone and email clicks, and sent forms. Nothing the visitor types is sent.
   const lead = method => gtag('event', 'generate_lead', { method });
   document.addEventListener('click', e => {
+    if (e.defaultPrevented) return; // the yellow button opens the form instead
     const h = e.target.closest?.('a[href]')?.href || '';
     if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) lead('whatsapp');
     else if (h.startsWith('tel:')) lead('phone');
