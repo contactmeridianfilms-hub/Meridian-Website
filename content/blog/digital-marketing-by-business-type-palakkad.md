@@ -1,18 +1,22 @@
 ---
-title: "Where to start with digital marketing, by business type in Palakkad"
-summary: "A clinic and a textile shop need different plans. Find your kind of business and the first steps that suit it."
-category: "Planning"
+title: Where to start with digital marketing, by business type in Palakkad
+summary: A clinic and a textile shop need different plans. Find your kind of business and the first steps that suit it.
+category: Planning
 date: 2026-12-23
-drawing: "Business types"
 draft: false
-seo_title: "Digital Marketing by Business Type in Palakkad | Guide"
-seo_description: "Where to start with digital marketing in Palakkad: first steps for clinics, textile shops, restaurants, builders, schools, showrooms and resorts."
-short_name: "By business type"
-cta_heading: "Don't see your business here?"
-cta_text: "Message us anyway. We will tell you honestly if we can help."
+drawing: Business types
+photo: ''
+updated: ''
+seo_title: Digital Marketing by Business Type in Palakkad | Guide
+seo_description: 'Where to start with digital marketing in Palakkad: first steps for clinics, textile shops, restaurants, builders, schools, showrooms and resorts.'
+short_name: By business type
+cta_heading: Don't see your business here?
+cta_text: Message us anyway. We will tell you honestly if we can help.
 ---
 
-The right first step depends on how your customers choose. Some search on Google, some look at photos, and some ask many questions before they call. Find the business closest to yours below.
+The right first step depends on how your customers choose. If they search on Google, start with local SEO. If they need to see the product, start with photos, reels and social media.
+
+Some search on Google, some look at photos, and some ask many questions before they call. Find the business closest to yours below.
 
 ## Hospitals and clinics
 
