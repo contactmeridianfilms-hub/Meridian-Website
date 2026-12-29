@@ -1,16 +1,20 @@
 ---
-title: "Festival marketing for textile and jewellery shops in Palakkad"
-summary: "An eight-week plan for Onam, Vishu and the wedding months, so that you are ready before the crowd."
-category: "Retail"
+title: Festival marketing for textile and jewellery shops in Palakkad
+summary: An eight-week plan for Onam, Vishu and the wedding months, so that you are ready before the crowd.
+category: Retail
 date: 2026-12-23
-drawing: "Shop"
 draft: false
-seo_title: "Festival Marketing for Textile and Jewellery Shops, Palakkad"
-seo_description: "An eight-week festival marketing plan for textile and jewellery shops in Palakkad: when to start for Onam, Vishu and weddings, and what to post."
-short_name: "Festival marketing"
-cta_heading: "Planning for the next season?"
-cta_text: "Tell us which festival you are preparing for. We will suggest where to start."
+drawing: Shop
+photo: ''
+updated: ''
+seo_title: Festival Marketing for Textile and Jewellery Shops, Palakkad
+seo_description: 'An eight-week festival marketing plan for textile and jewellery shops in Palakkad: when to start for Onam, Vishu and weddings, and what to post.'
+short_name: Festival marketing
+cta_heading: Planning for the next season?
+cta_text: Tell us which festival you are preparing for. We will suggest where to start.
 ---
+
+Start festival marketing about eight weeks early. Decide the offer first, shoot everything at six weeks, start posting at four weeks and run local ads at three weeks.
 
 Families start talking about what to buy weeks before a festival. If your first post goes up in the last week, many of them have already chosen a shop. The fix is not a bigger budget. It is an earlier start.
 
