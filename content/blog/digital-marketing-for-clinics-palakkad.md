@@ -1,16 +1,20 @@
 ---
-title: "Digital marketing for hospitals and clinics in Palakkad"
-summary: "How to be found by patients nearby, and stay within the October 2026 advertising rules."
-category: "Healthcare"
+title: Digital marketing for hospitals and clinics in Palakkad
+summary: How to be found by patients nearby, and stay within the October 2026 advertising rules.
+category: Healthcare
 date: 2026-12-23
-drawing: "Clinic"
 draft: false
-seo_title: "Digital Marketing for Clinics in Palakkad | 2026 Rules"
-seo_description: "Digital marketing for hospitals and clinics in Palakkad: what the October 2026 NMC rules allow, what to stop, and how patients can find you."
-short_name: "Clinics and hospitals"
-cta_heading: "Want us to check your clinic online?"
-cta_text: "Send your clinic name on WhatsApp. We will tell you what to correct first."
+drawing: Clinic
+photo: ''
+updated: ''
+seo_title: Digital Marketing for Clinics in Palakkad | 2026 Rules
+seo_description: 'Digital marketing for hospitals and clinics in Palakkad: what the October 2026 NMC rules allow, what to stop, and how patients can find you.'
+short_name: Clinics and hospitals
+cta_heading: Want us to check your clinic online?
+cta_text: Send your clinic name on WhatsApp. We will tell you what to correct first.
 ---
+
+Clinics in Palakkad can reach nearby patients with a correct Google Business Profile, a page for each service, helpful health information and easy booking. All promotion must follow the NMC guidelines of October 2026.
 
 A person with a toothache or a child with fever does not want to see an advertisement. They want to know three things: who can help, whether the clinic is open, and how to reach it. Good clinic marketing answers those questions quickly and correctly.
 
