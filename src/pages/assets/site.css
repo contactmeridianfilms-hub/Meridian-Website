@@ -271,6 +271,11 @@ main [style*="22px"] p a,.faq p a{color:var(--sun)!important;font-weight:600}
 .enq p,.enq .x{color:#EDF1FC}.enq option{background:#0B1228;color:#fff}
 .enq h2,.enq p,.enq label{text-shadow:0 1px 3px #060A16,0 0 10px #060A16}
 
+.enq .pv{margin:10px 0 0;font-size:14px}.enq .pv a{color:var(--sun)}
+@media(min-width:701px){.enq{padding:18px 22px;max-height:calc(100vh - 110px)}.enq label{margin:8px 0 3px}.enq input,.enq select{height:40px}.enq p{margin-bottom:8px}.enq [type=submit]{min-height:46px;margin-top:14px}.enq .pv{margin:8px 0 0}}
+
+#write input{background:#0B1228!important;color:#fff!important;border:1.5px solid #6C80BA!important;border-radius:3px!important}
+
 /* ===== Logo ===== */
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:50px}
 .brand .lg-s{display:block;height:54px;width:auto;flex:none}
