@@ -1,17 +1,17 @@
-**Last updated: 23 December 2026**
+**Last updated: 29 December 2026**
 
 This policy explains what information we collect when you visit meridianfilms.co.in, contact us or fill in a form in one of our ads, why we collect it, and the choices you have. "We" means Meridian Films, a digital marketing agency in Palakkad, Kerala.
 
 ## In short
 
 - You can read the whole website without telling us who you are.
-- We get your name and message only when you choose to contact us.
+- We get your name, phone number and message only when you choose to contact us.
 - We use Google Analytics to see how visitors use the website. It uses cookies.
 - We do not sell your personal information.
 
 ## Information you give us
 
-**Enquiry forms.** Our forms ask for things like your name, your business name and what you need. When you press the button, the form opens WhatsApp with your message ready. The website does not keep a copy. We receive your message, your WhatsApp number and your WhatsApp profile details only after you press send in WhatsApp.
+**Enquiry forms.** Our forms ask for your name, your phone number, your business name and what you need. When you press the button, these details and the page you sent them from are saved in Zoho CRM, the tool we use to keep track of enquiries, even if you do not send the WhatsApp message. The form also opens WhatsApp with your message ready. If you press send there, we also receive your message, your WhatsApp number and your WhatsApp profile details.
 
 **Phone, email and WhatsApp.** If you call, email or message us, we receive your contact details and whatever you choose to tell us.
 
@@ -33,7 +33,8 @@ Please do not send passwords, bank details or ID numbers through these channels.
 
 - **`_ga`** (Google Analytics cookie): tells one visitor from another. It stays for up to 2 years.
 - **`_ga_4MG1WKZ4Z5`** (Google Analytics cookie): remembers your current visit. It stays for up to 2 years.
-- **`mf-enquiry`** (saved in your browser by this website, not a cookie): remembers that you closed or used the enquiry card, so it does not open again for a week. It stays until you clear your browser data.
+- **`mf-enquiry-sent`** (saved in your browser by this website, not a cookie): remembers that you sent the enquiry form, so it does not open by itself again for a week. It stays until you clear your browser data.
+- **`mf-enquiry-closed`** (saved in your browser by this website, not a cookie): remembers that you closed the enquiry form. It is removed when you close the tab.
 
 You can block or delete cookies in your browser settings, and the website will still work. To stop Google Analytics on every website, you can install [Google's opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 
@@ -49,7 +50,7 @@ We will not add you to a promotional message list unless you agree to it.
 
 ## Who we share it with
 
-We do not sell or rent your information. It is handled by the companies that run the tools named on this page: Google, Cloudflare and Meta (Facebook, Instagram and WhatsApp). Each has its own privacy policy, and they may process information outside India. We may also share information when the law requires it.
+We do not sell or rent your information. It is handled by the companies that run the tools named on this page: Google, Cloudflare, Zoho and Meta (Facebook, Instagram and WhatsApp). Each has its own privacy policy, and they may process information outside India. We may also share information when the law requires it.
 
 ## How long we keep it
 
